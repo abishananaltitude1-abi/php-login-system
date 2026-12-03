@@ -1,0 +1,1314 @@
+/* =========================================
+   Global Page Styles (Blue Split-Card Theme)
+   ========================================= */
+
+/* Include padding and border inside element width and height */
+* {
+    box-sizing: border-box;
+}
+
+/* Soft cool-tinted background and modern clean font */
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* =========================================
+   Centered Auth Page Layout (Login & Register)
+   ========================================= */
+
+/* Centers the split card and adds decorative blue shapes in the corners */
+.auth-page {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    overflow: hidden;
+}
+
+/* Decorative blue circle in the top-left corner */
+.auth-page::before {
+    content: "";
+    position: fixed;
+    top: -120px;
+    left: -120px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4facfe, #0d6efd);
+    z-index: 0;
+}
+
+/* Decorative blue circle in the bottom-right corner */
+.auth-page::after {
+    content: "";
+    position: fixed;
+    bottom: -140px;
+    right: -140px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    z-index: 0;
+}
+
+/* Main two-column white card container */
+.split-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    max-width: 880px;
+    min-height: 520px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================
+   Left Side: Form Panel
+   ========================================= */
+
+.form-panel {
+    flex: 1;
+    padding: 44px 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+/* Small "WELCOME TO" text above the brand name */
+.welcome-small {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #555555;
+    margin: 0 0 6px 0;
+}
+
+/* Brand title row with simple blue icon + blue text */
+.brand-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px 0;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #0d6efd;
+}
+
+.brand-icon {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: #0d6efd;
+    stroke-width: 2.5;
+}
+
+/* Short subtitle under the brand title */
+.subtitle {
+    text-align: center;
+    margin: 0 0 26px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #777777;
+}
+
+/* =========================================
+   Alert Banners (Success & Error Messages)
+   ========================================= */
+
+.alert {
+    padding: 11px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Green banner for success notifications */
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+/* Red banner for login errors */
+.alert-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+/* =========================================
+   Pill-Shaped Form Inputs & Validation
+   ========================================= */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+/* Wrapper to place a small icon inside the left side of the input */
+.input-box {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: #999999;
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+/* Rounded pill-style text, email, and password inputs */
+.input-box input[type="text"],
+.input-box input[type="email"],
+.input-box input[type="password"] {
+    width: 100%;
+    padding: 12px 18px 12px 44px;
+    font-size: 14px;
+    color: #333333;
+    border: 1px solid #dddddd;
+    border-radius: 50px;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Blue focus border when the user clicks into an input */
+.input-box input[type="text"]:focus,
+.input-box input[type="email"]:focus,
+.input-box input[type="password"]:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Red border when an input fails validation */
+.input-box input.is-invalid {
+    border-color: #dc3545;
+}
+
+.input-box input.is-invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}
+
+/* Small helper note under the password field on register.php */
+.helper-text {
+    display: block;
+    margin-top: 6px;
+    padding-left: 16px;
+    font-size: 12px;
+    color: #888888;
+}
+
+/* Clear red validation error message */
+.error {
+    display: block;
+    margin-top: 6px;
+    padding-left: 16px;
+    font-size: 12px;
+    color: #dc3545;
+}
+
+/* "Show Password" checkbox row */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding-left: 14px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #0d6efd;
+    cursor: pointer;
+    margin: 0;
+}
+
+.checkbox-group label {
+    font-size: 13px;
+    color: #666666;
+    cursor: pointer;
+}
+
+/* Row holding Show Password on the left and Forgot Password on the right */
+.form-options-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 0 12px;
+}
+
+.form-options-row .checkbox-group {
+    margin-top: 0;
+    padding-left: 0;
+}
+
+.forgot-link {
+    font-size: 13px;
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   Blue Pill Button & Footer Links
+   ========================================= */
+
+/* Full-width blue gradient pill button */
+.btn-primary {
+    width: 100%;
+    padding: 13px 20px;
+    margin-top: 6px;
+    background: linear-gradient(90deg, #3b82f6, #0d6efd);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(13, 110, 253, 0.32);
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+/* Centered link below the submit button */
+.footer-link {
+    margin-top: 20px;
+    margin-bottom: 0;
+    text-align: center;
+    font-size: 13px;
+    color: #777777;
+}
+
+.footer-link a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-link a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   Right Side: Blue Decorative Brand Panel
+   ========================================= */
+
+.brand-panel {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 44px 36px;
+    color: #ffffff;
+    /* Clean blue gradient background */
+    background: linear-gradient(145deg, #38bdf8 0%, #0d6efd 55%, #1e40af 100%);
+    overflow: hidden;
+}
+
+/* Subtle glowing circles in the background of the blue panel */
+.brand-panel::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    bottom: -80px;
+    left: -50px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.brand-panel-content {
+    position: relative;
+    z-index: 1;
+    max-width: 300px;
+}
+
+.brand-panel-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.2;
+}
+
+.brand-panel h2 {
+    margin: 0 0 12px 0;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+.brand-panel p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================================
+   Responsive Layout for Smaller Screens
+   ========================================= */
+
+/* Stack cleanly on tablets and phones */
+@media (max-width: 768px) {
+    .split-card {
+        flex-direction: column;
+        max-width: 440px;
+    }
+
+    .brand-panel {
+        padding: 32px 24px;
+    }
+
+    .form-panel {
+        padding: 32px 24px;
+    }
+}
+
+/* =========================================
+   Top Navigation Bar & Dashboard (welcome.php)
+   ========================================= */
+
+/* Full-page wrapper for the dashboard */
+.dashboard-page {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #eef5ff 0%, #f8fafc 100%);
+}
+
+/* Top white navigation bar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 14px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #0d6efd;
+}
+
+.navbar-icon {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #0d6efd;
+    stroke-width: 2.5;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Role pill badge in the top navbar (Admin vs Student) */
+.role-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.role-admin {
+    background-color: #e7f1ff;
+    color: #084298;
+    border: 1px solid #b6d4fe;
+}
+
+.role-student {
+    background-color: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+}
+
+/* Green badge confirming the user's session is active */
+.session-status {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Main dashboard container */
+.dashboard-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+}
+
+/* Blue gradient welcome banner at the top of the Admin dashboard */
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #38bdf8 100%);
+    color: #ffffff;
+    padding: 30px 34px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 16px 36px rgba(29, 78, 216, 0.24);
+}
+
+.welcome-banner::before {
+    content: "";
+    position: absolute;
+    top: -70px;
+    right: -50px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.banner-text {
+    position: relative;
+    z-index: 1;
+}
+
+.banner-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.welcome-banner h1 {
+    margin: 0 0 6px 0;
+    font-size: 28px;
+    color: #ffffff;
+}
+
+.welcome-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Small stat box inside the welcome banner */
+.stat-box {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 12px 22px;
+    border-radius: 14px;
+    text-align: center;
+    min-width: 130px;
+}
+
+.stat-date {
+    display: block;
+    font-size: 19px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Three summary stat cards below the Admin banner */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.admin-stat-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.1);
+}
+
+.admin-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.admin-stat-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #1d4ed8;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-stat-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.admin-stat-title {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.stat-number {
+    display: block;
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Two-column layout: Add Student form (left) + Students List (right) */
+.dashboard-grid {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.dashboard-card {
+    background-color: #ffffff;
+    padding: 26px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+}
+
+/* Blue top border when editing an existing student */
+.editing-card {
+    border-top: 4px solid #0d6efd;
+}
+
+.card-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.editing-badge {
+    padding: 4px 12px;
+    background-color: #e7f1ff;
+    color: #0d6efd;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Table card header with live search bar */
+.table-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.table-header-bar .card-subtitle {
+    margin-bottom: 0;
+}
+
+/* Live search input inside the Students List card */
+.search-box {
+    position: relative;
+    width: 220px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: #94a3b8;
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+.search-box input[type="text"] {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    font-size: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 50px;
+    background-color: #f8fafc;
+}
+
+.search-box input[type="text"]:focus {
+    background-color: #ffffff;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.14);
+}
+
+/* Student avatar + name inside table cells */
+.table-student-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.table-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #1d4ed8);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.table-student-name {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.table-email {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.row-num {
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+/* Soft blue pill badge for the Course column */
+.course-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.student-form-card {
+    flex: 1;
+    min-width: 280px;
+}
+
+.student-list-card {
+    flex: 1.6;
+    min-width: 300px;
+}
+
+.dashboard-card h2 {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+    color: #222222;
+}
+
+.card-subtitle {
+    margin: 0 0 20px 0;
+    font-size: 13px;
+    color: #777777;
+}
+
+/* Simple full-width rounded input for dashboard forms */
+.dashboard-card label {
+    display: block;
+    margin-bottom: 6px;
+    padding-left: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #444444;
+}
+
+.dashboard-card input[type="text"],
+.dashboard-card input[type="email"] {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 14px;
+    color: #333333;
+    border: 1px solid #dddddd;
+    border-radius: 50px;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card input[type="text"]:focus,
+.dashboard-card input[type="email"]:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.dashboard-card input.is-invalid {
+    border-color: #dc3545;
+}
+
+/* Responsive table wrapper (Admin Students List) */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Students table styling */
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.students-table thead {
+    background-color: #e7f1ff;
+}
+
+.students-table th {
+    text-align: left;
+    padding: 12px 14px;
+    color: #084298;
+    font-size: 13px;
+    border-bottom: 2px solid #b6d4fe;
+}
+
+.students-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #eeeeee;
+    color: #333333;
+}
+
+.students-table tbody tr:hover {
+    background-color: #f5f9ff;
+}
+
+/* =========================================
+   Premium Student LMS Welcome View (Non-Admin)
+   ========================================= */
+
+.lms-portal {
+    max-width: 920px;
+    margin: 6px auto 0;
+}
+
+/* Top blue banner for students */
+.lms-hero-header {
+    position: relative;
+    text-align: center;
+    padding: 46px 32px 76px;
+    border-radius: 22px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #38bdf8 100%);
+    box-shadow: 0 18px 40px rgba(29, 78, 216, 0.25);
+    overflow: hidden;
+}
+
+/* Small light circle inside the blue banner */
+.lms-hero-header::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.lms-hero-header::after {
+    content: "";
+    position: absolute;
+    bottom: -90px;
+    left: -50px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.18);
+}
+
+/* Small rounded greeting badge inside the banner */
+.lms-hero-pill {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 7px 18px;
+    margin-bottom: 16px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.lms-hero-header h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 12px 0;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+}
+
+.lms-hero-subtitle {
+    position: relative;
+    z-index: 1;
+    max-width: 580px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* White box around the education image */
+.lms-banner-frame {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    margin: -46px auto 28px;
+    padding: 12px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+.lms-banner-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 13px;
+}
+
+/* Three cards in a row */
+.lms-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.lms-feature-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px 22px;
+    text-align: left;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.lms-feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #93c5fd;
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.12);
+}
+
+.lms-feature-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.lms-feature-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #1d4ed8;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lms-feature-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    color: #0f172a;
+}
+
+.lms-feature-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+/* Stack LMS feature cards cleanly on smaller screens */
+@media (max-width: 780px) {
+    .lms-hero-header {
+        padding: 36px 20px 64px;
+    }
+
+    .lms-hero-header h1 {
+        font-size: 28px;
+    }
+
+    .lms-banner-frame {
+        margin: -36px 8px 22px;
+        padding: 8px;
+    }
+
+    .lms-features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Empty state message when no students exist yet */
+.empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: #888888;
+    font-size: 14px;
+    background-color: #fafafa;
+    border: 1px dashed #dddddd;
+    border-radius: 12px;
+}
+
+/* Red button used for signing out */
+.btn-danger {
+    display: inline-block;
+    padding: 9px 18px;
+    background-color: #dc3545;
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-danger:hover {
+    background-color: #bb2d3b;
+}
+
+/* Row for Edit and Delete buttons inside the students table */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+/* Small blue edit button inside the students table */
+.btn-edit-sm {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #e7f1ff;
+    color: #0d6efd;
+    text-decoration: none;
+    border: 1px solid #b6d4fe;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-edit-sm:hover {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+/* Small red delete button inside the students table */
+.btn-delete-sm {
+    padding: 6px 12px;
+    background-color: #ffe5e7;
+    color: #c82333;
+    border: 1px solid #f5c2c7;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-delete-sm:hover {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+/* =========================================
+   Responsive Rules for All Devices
+   ========================================= */
+
+/* Smooth touch scrolling for the Admin table on mobile */
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+.action-buttons {
+    white-space: nowrap;
+}
+
+/* Tablets and small laptops (900px and below) */
+@media (max-width: 900px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dashboard-grid {
+        flex-direction: column;
+    }
+
+    .student-form-card,
+    .student-list-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .lms-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large phones and small tablets (640px and below) */
+@media (max-width: 640px) {
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+    .navbar {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .navbar-right {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-wrapper {
+        padding: 18px 14px 32px;
+    }
+
+    .dashboard-card {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .welcome-banner {
+        padding: 22px 20px;
+        border-radius: 14px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 22px;
+    }
+
+    .stat-box {
+        width: 100%;
+    }
+
+    .students-table th,
+    .students-table td {
+        padding: 10px 10px;
+        font-size: 13px;
+    }
+
+    .lms-features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lms-hero-header {
+        padding: 32px 18px 58px;
+        border-radius: 16px;
+    }
+
+    .lms-hero-header h1 {
+        font-size: 26px;
+    }
+
+    .lms-hero-subtitle {
+        font-size: 14px;
+    }
+
+    .lms-banner-frame {
+        margin: -34px 6px 20px;
+        padding: 8px;
+        border-radius: 14px;
+    }
+
+    /* Shrink corner circles on smaller screens */
+    .auth-page::before {
+        width: 220px;
+        height: 220px;
+        top: -90px;
+        left: -90px;
+    }
+
+    .auth-page::after {
+        width: 200px;
+        height: 200px;
+        bottom: -90px;
+        right: -90px;
+    }
+}
+
+/* Small phones (480px and below) */
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 14px;
+    }
+
+    .split-card {
+        border-radius: 14px;
+    }
+
+    .form-panel {
+        padding: 26px 18px;
+    }
+
+    .brand-panel {
+        padding: 26px 18px;
+    }
+
+    .brand-title {
+        font-size: 24px;
+    }
+
+    .brand-panel h2 {
+        font-size: 24px;
+    }
+
+    .form-options-row {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 6px;
+    }
+
+    .session-status {
+        display: none;
+    }
+
+    .role-badge {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    .btn-danger {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .lms-hero-header h1 {
+        font-size: 22px;
+    }
+}
